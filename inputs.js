@@ -1,7 +1,7 @@
 const { createInterface } = require('node:readline/promises');
-module.exports = { validateInput, getInput };
+module.exports = { validateInput, getInput, repeatPrompt };
 
-
+//input validation to check if input is positive integer
 function validateInput(input) {
     input = input.trim()
     if (Number.isInteger(Number(input))) {
@@ -17,7 +17,7 @@ function validateInput(input) {
     }
 }
 
-
+//retrieve input from the user
 async function getInput() {
     let valid = false
     let amount = null
@@ -35,4 +35,20 @@ async function getInput() {
     console.log(`Calculating ${amount} primes.`);
     rl.close();
     return Number(amount.trim());
+}
+
+//function to repeat the code if the user wants to calculate more prime tables
+async function repeatPrompt() {
+    const rl = createInterface({
+        input: process.stdin,
+        output: process.stdout
+    });
+
+    const answer = await rl.question("Would you like to calculate more primes? (yes/no) ");
+    rl.close();
+    if (answer.trim().toLowerCase() === "yes" || answer.trim().toLowerCase() === "y") {
+        return true;
+    } else {
+        return false;
+    }
 }
