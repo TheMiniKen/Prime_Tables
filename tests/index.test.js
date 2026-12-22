@@ -3,6 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 
 const { validateInput } = require('../inputs');
+const { getPrimes } = require('../calculatePrimes');
 
 test('validate console input (valid int)', () => {
     const result = validateInput("10");
@@ -24,13 +25,13 @@ test('validate console input (invalid string)', () => {
     assert.strictEqual(result, false);
 });
 
-test('check number returned is correct', { skip: true }, () => {
+test('check number returned is correct', () => {
     const result = getPrimes(10);
     assert.strictEqual(result.length, 10);
 });
 
 
-test('get list of primes', { skip: true }, () => {
+test('get list of primes', () => {
     const result = getPrimes(5);
     assert.deepStrictEqual(result, [2, 3, 5, 7, 11]);
 });
