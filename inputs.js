@@ -28,12 +28,11 @@ async function getInput() {
     });
 
     do  {
-        rl.question("How many primes would you like to calculate? ", (amount) => {
-            valid = validateInput(amount);
-            rl.close();
-        });
-    } while (valid == false)
+        amount = await rl.question("How many primes would you like to calculate? ");
+        valid = validateInput(amount);
+    } while (!valid)
 
     console.log(`Calculating ${amount} primes.`);
+    rl.close();
     return Number(amount.trim());
 }
