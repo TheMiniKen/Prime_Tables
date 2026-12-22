@@ -1,0 +1,9 @@
+• How to run it.
+    To run the program type "npm run start" in the terminal
+    To run the tests type "npm run test" in the terminal
+
+• What you’re pleased with.
+    Im happy with the choice I made in terms of calculating primes. I spent a good while researching the various methods for calctulating them and settled on the choice of a method that creates a default list and iterates through it removing values that are not prime. However I do feel depending on the next stage of the project it may have not been the best method as it makes it difficult to check if a single value is prime but for generating a list it can be quite fast.
+
+• What you would do with it if you had more time.
+    My main improvement would probably be creating a ui for the project instead of everything being command prompt based as this would improve the useability of the program. My other change I would like to make is an improvement in the primes generation. When looking at possible methods for creating primes I come across a function that can estimate the expected value of n prime using a logarithmic scale however I was not comfortable writing it in code and explaining it as I wasnt sure exactly how it functioned so i decided to stick with a method that starts at 20 and doubles each time it loops through the primes and hasnt hit the limit yet. This will be quite inefficient for larger numbers however I think it is still quicker than iterating through each number individually and calculating if it is a prime or not.
